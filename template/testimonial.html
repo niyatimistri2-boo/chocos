@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="client_section layout_padding">
+  <div class="container-fluid">
+    <div class="row">
+      
+      <!-- Left image -->
+      <div class="col-lg-4 ml-auto">
+        <div class="img-box sub_img-box">
+          <img src="{% static 'images/client-chocolate.png' %}" alt="">
+        </div>
+      </div>
+
+      <!-- Testimonial carousel -->
+      <div class="col-lg-6 px-0">
+        <div class="client_container">
+
+          <div class="heading_container">
+            <h2>Testimonial</h2>
+          </div>
+
+          <div id="customCarousel2" class="carousel slide" data-ride="carousel">
+            <div class="carousel-inner">
+
+              {% for t in testimonials %}
+              <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <div class="box">
+
+                  <div class="img-box">
+                    {% if t.photo %}
+                      <img src="{{ t.photo.url }}" alt="{{ t.name }}">
+                    {% else %}
+                      <img src="{% static 'images/client-img.jpg' %}" alt="{{ t.name }}">
+                    {% endif %}
+                  </div>
+
+                  <div class="detail-box">
+                    <h4>{{ t.name }}</h4>
+                    <p>{{ t.content }}</p>   <!-- FIXED: must use t.content -->
+                    <i class="fa fa-quote-left" aria-hidden="true"></i>
+                  </div>
+
+                </div>
+              </div>
+              {% empty %}
+              <!-- Static fallback if no testimonials exist -->
+              <div class="carousel-item active">
+                <div class="box">
+                  <div class="img-box">
+                    <img src="{% static 'images/client-img.jpg' %}" alt="Client">
+                  </div>
+                  <div class="detail-box">
+                    <h4>Sample Client</h4>
+                    <p>This is a sample testimonial. Add testimonials in admin panel.</p>
+                    <i class="fa fa-quote-left"></i>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+
+            </div>
+
+            <!-- Carousel buttons -->
+            <div class="carousel_btn-box">
+              <a class="carousel-control-prev" href="#customCarousel2" role="button" data-slide="prev">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+              </a>
+              <a class="carousel-control-next" href="#customCarousel2" role="button" data-slide="next">
+                <i class="fa fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="about_section layout_padding ">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="detail-box">
+          <div class="heading_container"><h2>About Our Company</h2></div>
+          <p>... long lorem text from original ...</p>
+          <a href="#"><span>Read More</span><img src="{% static 'images/color-arrow.png' %}" alt=""></a>
+        </div>
+      </div>
+      <div class="col-md-6"><div class="img-box"><img src="{% static 'images/about-img.png' %}" alt=""></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

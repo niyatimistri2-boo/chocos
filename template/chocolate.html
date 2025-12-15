@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="chocolate_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>Our Chocolate Products</h2>
+      <p>
+        Many desktop publishing packages and web editors now use Lorem Ipsum as their default text.
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row chocolate_container">
+
+      {% for p in products %}
+      <div class="col-md-4">
+        <div class="box">
+
+          <!-- Product Image -->
+          <div class="img-box">
+            {% if p.image %}
+              <img src="{{ p.image.url }}" alt="{{ p.title }}">
+            {% else %}
+              <img src="{% static 'images/chocolate1.png' %}" alt="{{ p.title }}">
+            {% endif %}
+          </div>
+
+          <!-- Product Details -->
+          <div class="detail-box">
+            <h6>
+              {{ p.title }} <span>chocolate</span>
+            </h6>
+            <h5>₹ {{ p.price }}</h5>
+
+            <!-- BUY NOW (detail page later) -->
+             <a href="{% url 'add_to_cart' p.id %}" class="btn btn-dark">
+              Add to Cart
+            </a>
+
+            
+          </div>
+
+        </div>
+      </div>
+      {% empty %}
+        <div class="col-12 text-center">
+          <p>No chocolate products available right now.</p>
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

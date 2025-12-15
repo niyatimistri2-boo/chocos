@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="contact_section layout_padding">
+  <div class="container-fluid">
+    <div class="row">
+
+      <div class="col-md-5 col-lg-4 offset-md-1 offset-lg-2">
+
+        <div class="form_container">
+          <div class="heading_container">
+            <h2>Contact Us</h2>
+          </div>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <!-- Show Django form errors -->
+            {{ form.non_field_errors }}
+
+            <div>
+              {{ form.name.label_tag }}
+              {{ form.name }}
+            </div>
+
+            <div>
+              {{ form.phone.label_tag }}
+              {{ form.phone }}
+            </div>
+
+            <div>
+              {{ form.email.label_tag }}
+              {{ form.email }}
+            </div>
+
+            <div>
+              {{ form.subject.label_tag }}
+              {{ form.subject }}
+            </div>
+
+            <div>
+              {{ form.message.label_tag }}
+              {{ form.message }}
+            </div>
+
+            <div class="d-flex">
+              <button type="submit">
+                SEND NOW
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 px-0">
+        <div class="map_container">
+          <div class="map">
+            <div id="googleMap"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
